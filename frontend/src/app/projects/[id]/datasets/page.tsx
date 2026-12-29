@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 
 export default function DatasetsPage() {
@@ -17,25 +18,30 @@ export default function DatasetsPage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <h1 className="text-2xl font-semibold">Dataset explorer</h1>
-      <p className="mt-1 text-sm text-slate-500">Datasets appear after a workflow profiles uploaded tabular files.</p>
-      <div className="mt-5 grid gap-3 md:grid-cols-2">
+      <PageHeader
+        kicker="Tabular data"
+        title="Dataset explorer"
+        description="Datasets appear after a workflow profiles uploaded tabular files."
+      />
+      <div className="grid gap-3 md:grid-cols-2">
         {datasets.map((dataset) => (
-          <button key={dataset.id} className="card p-4 text-left" onClick={() => api(`/api/datasets/${dataset.id}/preview`).then(setPreview)}>
-            <div className="font-medium">{dataset.name}</div>
-            <div className="text-sm text-slate-500">{dataset.row_count} rows · {dataset.column_count} columns · score {dataset.quality_score ?? "—"}</div>
+          <button key={dataset.id} className="card p-5 text-left hover:bg-[#f7f1e6]" onClick={() => api(`/api/datasets/${dataset.id}/preview`).then(setPreview)}>
+            <div className="font-semibold">{dataset.name}</div>
+            <div className="mt-1 text-sm text-[var(--muted)]">{dataset.row_count} rows · {dataset.column_count} columns · score {dataset.quality_score ?? "—"}</div>
           </button>
         ))}
       </div>
       {preview && (
-        <div className="card mt-5 overflow-auto p-4">
-          <h2 className="font-medium">{preview.name}</h2>
-          <p className="text-xs text-slate-500">{preview.note}</p>
-          <table className="mt-3 min-w-full text-left text-xs">
-            <thead><tr>{preview.columns.map((col: string) => <th key={col} className="px-2 py-1">{col}</th>)}</tr></thead>
+        <div className="table-wrap mt-5 p-0">
+          <div className="px-5 py-4">
+            <h2 className="font-semibold">{preview.name}</h2>
+            <p className="text-xs text-[var(--muted)]">{preview.note}</p>
+          </div>
+          <table className="min-w-full text-left text-xs">
+            <thead><tr>{preview.columns.map((col: string) => <th key={col}>{col}</th>)}</tr></thead>
             <tbody>
               {preview.rows.map((row: any, idx: number) => (
-                <tr key={idx} className="border-t">{preview.columns.map((col: string) => <td key={col} className="px-2 py-1">{row[col]}</td>)}</tr>
+                <tr key={idx}>{preview.columns.map((col: string) => <td key={col}>{row[col]}</td>)}</tr>
               ))}
             </tbody>
           </table>

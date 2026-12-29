@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { api } from "@/lib/api";
 
@@ -22,21 +23,20 @@ export default function ProjectWorkspacePage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{project?.name || "Project workspace"}</h1>
-          <p className="mt-1 text-sm text-slate-500">{project?.description}</p>
-        </div>
-        <StatusBadge status={project?.status} />
-      </div>
-      <div className="card mt-5 p-4">
-        <h2 className="font-medium">Business request</h2>
-        <p className="mt-2 text-sm text-slate-600">{project?.business_request}</p>
+      <PageHeader
+        kicker="CareBridge workspace"
+        title={project?.name || "Project workspace"}
+        description={project?.description}
+        actions={<StatusBadge status={project?.status} />}
+      />
+      <div className="card p-5">
+        <h2 className="text-lg font-semibold">Business request</h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{project?.business_request}</p>
       </div>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
-        <div className="card p-4"><div className="text-xs text-slate-500">Files</div><div className="text-2xl font-semibold">{files.length}</div></div>
-        <div className="card p-4"><div className="text-xs text-slate-500">Workflow</div><div className="mt-2"><StatusBadge status={workflow?.workflow?.status || "not started"} /></div></div>
-        <div className="card p-4"><div className="text-xs text-slate-500">Current step</div><div className="mt-2 text-sm">{workflow?.workflow?.current_step || "—"}</div></div>
+        <div className="metric-card"><div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Files</div><div className="display mt-2 text-3xl font-semibold">{files.length}</div></div>
+        <div className="metric-card"><div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Workflow</div><div className="mt-3"><StatusBadge status={workflow?.workflow?.status || "not started"} /></div></div>
+        <div className="metric-card"><div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">Current step</div><div className="mt-3 text-sm font-medium capitalize">{(workflow?.workflow?.current_step || "—").replaceAll("_", " ")}</div></div>
       </div>
       <div className="mt-5 flex flex-wrap gap-2">
         <Link className="btn-primary" href={`/projects/${id}/upload`}>Upload files</Link>

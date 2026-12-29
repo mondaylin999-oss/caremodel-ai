@@ -71,15 +71,15 @@ export function ERDiagram({
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] px-4 py-3">
         <button className="btn-secondary" onClick={() => setScale((s) => Math.min(2, s + 0.1))}>Zoom in</button>
         <button className="btn-secondary" onClick={() => setScale((s) => Math.max(0.5, s - 0.1))}>Zoom out</button>
         <button className="btn-secondary" onClick={fit}>Fit to screen</button>
         <button className="btn-secondary" onClick={exportSvg}>Export SVG</button>
-        <span className="text-xs text-slate-500">Drag to pan. Select an entity or relationship to inspect it.</span>
+        <span className="text-xs text-[var(--muted)]">Drag to pan. Select an entity or relationship to inspect it.</span>
       </div>
       <div
-        className="relative h-[640px] cursor-grab bg-slate-50"
+        className="relative h-[640px] cursor-grab bg-[#efe8db]"
         onMouseDown={(e) => {
           drag.current = { x: e.clientX - offset.x, y: e.clientY - offset.y };
         }}
@@ -106,8 +106,8 @@ export function ERDiagram({
               const y2 = to.y + to.h / 2;
               return (
                 <g key={idx} onClick={() => setSelectedRel(rel)} className="cursor-pointer">
-                  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={rel.uncertain ? "#b45309" : "#0f766e"} strokeWidth={2} />
-                  <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 6} fontSize="11" fill="#334155">
+                  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={rel.uncertain ? "#b45309" : "#1b6b5a"} strokeWidth={2} />
+                  <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 6} fontSize="11" fill="#3f3a33">
                     {rel.cardinality || "one-to-many"}
                   </text>
                 </g>
@@ -120,17 +120,17 @@ export function ERDiagram({
                   y={item.y}
                   width={item.w}
                   height={item.h}
-                  rx={10}
-                  fill="white"
-                  stroke={selected === item.entity.name ? "#0f766e" : "#cbd5e1"}
+                  rx={14}
+                  fill="#fffdf8"
+                  stroke={selected === item.entity.name ? "#c05621" : "#d9cdb8"}
                   strokeWidth={selected === item.entity.name ? 2 : 1}
                 />
-                <rect x={item.x} y={item.y} width={item.w} height={32} rx={10} fill="#0f766e" />
-                <text x={item.x + 12} y={item.y + 21} fill="white" fontSize="13" fontWeight={600}>
+                <rect x={item.x} y={item.y} width={item.w} height={32} rx={14} fill="#13241f" />
+                <text x={item.x + 12} y={item.y + 21} fill="#f6f0e6" fontSize="13" fontWeight={600}>
                   {item.entity.name}
                 </text>
                 {item.entity.attributes.map((attr, i) => (
-                  <text key={attr.name} x={item.x + 12} y={item.y + 50 + i * 18} fontSize="11" fill="#334155">
+                  <text key={attr.name} x={item.x + 12} y={item.y + 50 + i * 18} fontSize="11" fill="#3f3a33">
                     {attr.is_primary_key ? "PK " : attr.is_foreign_key ? "FK " : ""}
                     {attr.name}: {attr.data_type}
                   </text>
@@ -140,7 +140,7 @@ export function ERDiagram({
           </g>
         </svg>
       </div>
-      <div className="border-t border-slate-200 px-4 py-3 text-sm text-slate-600">
+      <div className="border-t border-[var(--line)] px-4 py-3 text-sm text-[var(--muted)]">
         {selected && <div>Selected entity: {selected}. {entities.find((e) => e.name === selected)?.description}</div>}
         {selectedRel && (
           <div>

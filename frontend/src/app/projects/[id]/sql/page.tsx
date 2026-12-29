@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 
 export default function SqlPage() {
@@ -16,11 +17,14 @@ export default function SqlPage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <h1 className="text-2xl font-semibold">SQL schema viewer</h1>
-      <p className="mt-1 text-sm text-slate-500">Preview only. Generated SQL is executed only in an isolated validation database.</p>
-      <pre className="card mt-4 overflow-auto p-4 text-xs">{model?.sql || "No schema generated yet."}</pre>
-      <h2 className="mt-6 font-medium">Alembic migration preview</h2>
-      <pre className="card mt-2 overflow-auto p-4 text-xs">{model?.alembic_script || "No migration generated yet."}</pre>
+      <PageHeader
+        kicker="Export"
+        title="SQL schema viewer"
+        description="Preview only. Generated SQL is executed only in an isolated validation database."
+      />
+      <pre className="code-block mt-1">{model?.sql || "No schema generated yet."}</pre>
+      <h2 className="mt-6 text-lg font-semibold">Alembic migration preview</h2>
+      <pre className="code-block mt-3">{model?.alembic_script || "No migration generated yet."}</pre>
     </AppShell>
   );
 }

@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { DragEvent, useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 
 export default function UploadPage() {
@@ -40,27 +41,31 @@ export default function UploadPage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <h1 className="text-2xl font-semibold">Document upload</h1>
+      <PageHeader
+        kicker="Resources"
+        title="Document upload"
+        description="The static demo lists the seeded CareBridge files. New uploads need the FastAPI backend."
+      />
       <div
         onDragOver={(e) => e.preventDefault()}
         onDrop={onDrop}
-        className="card mt-5 border-dashed p-8 text-center"
+        className="card border-dashed p-8 text-center"
       >
-        <p className="text-sm text-slate-600">Drag and drop PDF, DOCX, CSV, XLSX, JSON, or TXT files.</p>
+        <p className="text-sm text-[var(--muted)]">Drag and drop PDF, DOCX, CSV, XLSX, JSON, or TXT files.</p>
         <input className="mt-4" type="file" multiple onChange={(e) => e.target.files && upload(e.target.files)} />
-        {progress && <p className="mt-3 text-sm text-teal-800">{progress}</p>}
+        {progress && <p className="mt-3 text-sm text-[var(--pine)]">{progress}</p>}
         {error && <p className="mt-3 text-sm text-rose-700">{error}</p>}
       </div>
-      <div className="mt-5 overflow-hidden card">
+      <div className="table-wrap mt-5">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-slate-500">
-            <tr><th className="px-4 py-2">File</th><th>Kind</th><th>Status</th><th>Size</th></tr>
+          <thead>
+            <tr><th>File</th><th>Kind</th><th>Status</th><th>Size</th></tr>
           </thead>
           <tbody>
             {files.map((file) => (
-              <tr key={file.id} className="border-t border-slate-100">
-                <td className="px-4 py-2">
-                  <button className="text-teal-800" onClick={() => setPreview(file)}>{file.original_filename}</button>
+              <tr key={file.id}>
+                <td>
+                  <button className="font-semibold text-[var(--pine)]" onClick={() => setPreview(file)}>{file.original_filename}</button>
                 </td>
                 <td>{file.classification}</td>
                 <td>{file.processing_status}</td>
@@ -71,9 +76,9 @@ export default function UploadPage() {
         </table>
       </div>
       {preview && (
-        <div className="card mt-4 p-4">
-          <h2 className="font-medium">{preview.original_filename}</h2>
-          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap text-xs text-slate-600">{preview.extracted_preview || "No text preview available."}</pre>
+        <div className="card mt-4 p-5">
+          <h2 className="font-semibold">{preview.original_filename}</h2>
+          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap text-xs leading-6 text-[var(--muted)]">{preview.extracted_preview || "No text preview available."}</pre>
         </div>
       )}
     </AppShell>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { api } from "@/lib/api";
 
@@ -36,8 +37,12 @@ export default function ProjectsPage() {
 
   return (
     <AppShell>
-      <h1 className="text-2xl font-semibold">Projects</h1>
-      <form onSubmit={create} className="card mt-5 grid gap-3 p-4 md:grid-cols-2">
+      <PageHeader
+        kicker="Workspaces"
+        title="Projects"
+        description="Open the CareBridge demonstration or create a local project record."
+      />
+      <form onSubmit={create} className="card grid gap-3 p-5 md:grid-cols-2">
         <input className="input" placeholder="Project name" value={name} onChange={(e) => setName(e.target.value)} required />
         <input className="input" placeholder="Short description" value={description} onChange={(e) => setDescription(e.target.value)} />
         <textarea className="input md:col-span-2" placeholder="Business request" value={request} onChange={(e) => setRequest(e.target.value)} />
@@ -45,10 +50,10 @@ export default function ProjectsPage() {
       </form>
       <div className="mt-5 space-y-3">
         {projects.map((project) => (
-          <Link key={project.id} href={`/projects/${project.id}`} className="card flex items-center justify-between p-4 hover:bg-slate-50">
+          <Link key={project.id} href={`/projects/${project.id}`} className="card flex items-center justify-between gap-4 p-5 hover:bg-[#f7f1e6]">
             <div>
-              <div className="font-medium">{project.name}</div>
-              <div className="text-sm text-slate-500">{project.description}</div>
+              <div className="font-semibold">{project.name}{project.is_demo ? " · demo" : ""}</div>
+              <div className="mt-1 text-sm text-[var(--muted)]">{project.description}</div>
             </div>
             <StatusBadge status={project.status} />
           </Link>

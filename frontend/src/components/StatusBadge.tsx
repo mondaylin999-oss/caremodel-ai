@@ -1,18 +1,18 @@
 export function StatusBadge({ status }: { status?: string | null }) {
   const value = status || "unknown";
   const styles: Record<string, string> = {
-    completed: "bg-teal-50 text-teal-800",
-    validated: "bg-teal-50 text-teal-800",
-    running: "bg-blue-50 text-blue-800",
-    waiting: "bg-slate-100 text-slate-700",
-    draft: "bg-slate-100 text-slate-700",
-    ready: "bg-slate-100 text-slate-700",
-    review: "bg-amber-50 text-amber-800",
-    requires_human_review: "bg-amber-50 text-amber-800",
-    pending: "bg-amber-50 text-amber-800",
-    failed: "bg-rose-50 text-rose-800",
-    skipped: "bg-slate-100 text-slate-600",
-    resolved: "bg-teal-50 text-teal-800",
+    completed: "bg-[#e5f3ee] text-[#1b6b5a]",
+    validated: "bg-[#e5f3ee] text-[#1b6b5a]",
+    running: "bg-[#e8eef8] text-[#274472]",
+    waiting: "bg-[#efe8dc] text-[#5c554b]",
+    draft: "bg-[#efe8dc] text-[#5c554b]",
+    ready: "bg-[#efe8dc] text-[#5c554b]",
+    review: "bg-[#fff1d6] text-[#8a5a10]",
+    requires_human_review: "bg-[#fff1d6] text-[#8a5a10]",
+    pending: "bg-[#fff1d6] text-[#8a5a10]",
+    failed: "bg-[#fde8e4] text-[#9b2c1a]",
+    skipped: "bg-[#efe8dc] text-[#6d655a]",
+    resolved: "bg-[#e5f3ee] text-[#1b6b5a]",
   };
-  return <span className={`badge ${styles[value] || "bg-slate-100 text-slate-700"}`}>{value.replaceAll("_", " ")}</span>;
+  return <span className={`badge ${styles[value] || "bg-[#efe8dc] text-[#5c554b]"}`}>{value.replaceAll("_", " ")}</span>;
 }

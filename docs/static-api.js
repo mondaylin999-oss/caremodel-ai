@@ -180,15 +180,18 @@
     if (document.getElementById("static-demo-banner")) return;
     var bar = document.createElement("div");
     bar.id = "static-demo-banner";
-    bar.setAttribute("style", "position:sticky;top:0;z-index:9999;background:#0f766e;color:#fff;font:13px/1.4 system-ui,sans-serif;padding:6px 12px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap");
+    bar.setAttribute("style", "position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#13241f;color:#f6f0e6;font:13px/1.4 'Source Sans 3',system-ui,sans-serif;padding:8px 12px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap");
     bar.innerHTML = '<span>Static GitHub Pages demo: the FastAPI backend is replayed in your browser from captured demo responses. Sign in with the prefilled demo account.</span>';
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = "Reset demo";
-    b.setAttribute("style", "background:#fff;color:#0f766e;border:0;border-radius:6px;padding:2px 8px;font:inherit;cursor:pointer");
+    b.setAttribute("style", "background:#c05621;color:#fff;border:0;border-radius:999px;padding:4px 10px;font:inherit;cursor:pointer");
     b.onclick = function () { localStorage.removeItem(KEY); location.reload(); };
     bar.appendChild(b);
-    document.body.appendChild(bar); bar.style.position = "fixed"; bar.style.bottom = "0"; bar.style.left = "0"; bar.style.right = "0"; bar.style.top = "auto"; document.body.style.paddingBottom = "44px";
+    document.body.appendChild(bar);
+    function syncPad() { document.body.style.paddingBottom = (bar.offsetHeight + 12) + "px"; }
+    syncPad();
+    window.addEventListener("resize", syncPad);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addBanner); else addBanner();
 })();

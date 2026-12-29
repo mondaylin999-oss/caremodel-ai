@@ -11,6 +11,13 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        ink: "var(--ink)",
+        copper: "var(--copper)",
+        pine: "var(--pine)",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "Source Sans 3", "Segoe UI", "sans-serif"],
+        serif: ["var(--font-serif)", "Iowan Old Style", "Palatino", "serif"],
       },
     },
   },

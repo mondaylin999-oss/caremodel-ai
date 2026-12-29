@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 
 export default function ValidationPage() {
@@ -17,16 +18,21 @@ export default function ValidationPage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <h1 className="text-2xl font-semibold">Validation center</h1>
-      <p className="mt-1 text-sm text-slate-500">Results come from deterministic checks and isolated SQL execution.</p>
-      <div className="card mt-4 p-4">Overall result: {validation?.passed == null ? "Not run" : validation.passed ? "Passed" : "Failed"}</div>
-      <div className="card mt-4 overflow-auto">
+      <PageHeader
+        kicker="Checks"
+        title="Validation center"
+        description="Results come from deterministic checks and isolated SQL execution."
+      />
+      <div className="metric-card">
+        Overall result: {validation?.passed == null ? "Not run" : validation.passed ? "Passed" : "Failed"}
+      </div>
+      <div className="table-wrap mt-4">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50"><tr><th className="px-4 py-2">Check</th><th>Result</th><th>Details</th></tr></thead>
+          <thead><tr><th>Check</th><th>Result</th><th>Details</th></tr></thead>
           <tbody>
             {checks.map((check: any) => (
-              <tr key={check.check_name} className="border-t">
-                <td className="px-4 py-2">{check.check_name}</td>
+              <tr key={check.check_name}>
+                <td>{check.check_name}</td>
                 <td>{check.passed ? "Passed" : "Failed"}</td>
                 <td>{check.details}</td>
               </tr>

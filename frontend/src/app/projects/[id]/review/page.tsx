@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { api } from "@/lib/api";
 
@@ -33,31 +34,35 @@ export default function ReviewPage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <h1 className="text-2xl font-semibold">Human review center</h1>
-      <p className="mt-1 text-sm text-slate-500">Approve, reject, edit, or clarify unresolved modeling decisions. The workflow resumes after pending items are resolved.</p>
-      <textarea className="input mt-4" value={reason} onChange={(e) => setReason(e.target.value)} />
+      <PageHeader
+        kicker="Human approval"
+        title="Human review center"
+        description="Approve, reject, edit, or clarify unresolved modeling decisions. The workflow resumes after pending items are resolved."
+      />
+      <label className="block text-sm font-medium">Decision note</label>
+      <textarea className="input mt-2" value={reason} onChange={(e) => setReason(e.target.value)} />
       <div className="mt-5 space-y-4">
         {reviews.map((review) => (
-          <div key={review.id} className="card p-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-medium">{review.title}</h2>
+          <div key={review.id} className="card p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-lg font-semibold">{review.title}</h2>
               <StatusBadge status={review.status} />
             </div>
-            <p className="mt-2 text-sm">{review.question}</p>
-            <p className="mt-2 text-sm text-slate-500">{review.why_it_matters}</p>
-            <ul className="mt-2 list-disc pl-5 text-xs text-slate-500">
+            <p className="mt-3 text-sm leading-6">{review.question}</p>
+            <p className="mt-2 text-sm text-[var(--muted)]">{review.why_it_matters}</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[var(--muted)]">
               {(review.evidence || []).map((item: string, idx: number) => <li key={idx}>{item}</li>)}
             </ul>
-            <p className="mt-2 text-xs text-slate-500">{review.consequences}</p>
+            <p className="mt-3 text-xs text-[var(--muted)]">{review.consequences}</p>
             {review.decision && (
-              <p className="mt-2 text-sm text-teal-800">
+              <p className="mt-3 rounded-2xl bg-[#e5f3ee] px-3 py-2 text-sm text-[#1b6b5a]">
                 Decision: {review.decision.decision}
                 {review.decision.selected_option ? ` · ${review.decision.selected_option}` : ""}
                 {review.decision.reason ? ` · ${review.decision.reason}` : ""}
               </p>
             )}
             {review.status === "pending" && (
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {(review.options || []).map((option: any) => (
                   <button key={option.id} className="btn-primary" onClick={() => decide(review, "approve", option.id)}>{option.label}</button>
                 ))}
@@ -68,7 +73,7 @@ export default function ReviewPage() {
             )}
           </div>
         ))}
-        {!reviews.length && <p className="text-sm text-slate-500">No review requests yet. Start the workflow first.</p>}
+        {!reviews.length && <p className="text-sm text-[var(--muted)]">No review requests yet. Start the workflow first.</p>}
       </div>
     </AppShell>
   );

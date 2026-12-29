@@ -1,4 +1,5 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -21,7 +22,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   const response = await fetch(`${API_URL}${path}`, { ...options, headers });
   if (response.status === 401 && typeof window !== "undefined" && !path.includes("/auth/login")) {
     setToken(null);
-    window.location.href = "/login";
+    window.location.href = `${BASE_PATH}/login/`;
   }
   if (!response.ok) {
     let detail = `Request failed (${response.status})`;
