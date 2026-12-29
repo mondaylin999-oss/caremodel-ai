@@ -1,0 +1,42 @@
+CareBridge Medical Center
+Business Requirements — Healthcare Information System Modernization
+Document status: Internal working draft (synthetic demonstration)
+
+1. Purpose
+CareBridge Medical Center wants to replace disconnected spreadsheets with a consistent healthcare information database. The system must manage patients, doctors, departments, appointments, services, billing, and payments.
+
+2. Functional requirements
+2.1 The system shall store a unique patient record for each registered patient, including name, date of birth, and contact information.
+2.2 The system shall store doctor records, including specialty and department assignment.
+2.3 Each doctor belongs to exactly one department.
+2.4 A department may have many doctors.
+2.5 Patients can book multiple appointments with doctors.
+2.6 Each appointment is associated with one patient and one doctor.
+2.7 The medical center offers billable services. Each service belongs to a department.
+2.8 Billing shall produce invoices for services delivered during appointments.
+2.9 An invoice may receive one or more payments.
+2.10 Payment amounts must be zero or positive.
+2.11 Appointment records currently store doctor_name rather than a doctor identifier.
+
+3. Conflicting operational notes
+3.1 Scheduling desk note: "Patients can have multiple appointments per day when clinically needed."
+3.2 Front-office policy draft: "A patient may have only one appointment per day."
+These two statements contradict each other and require an operational decision.
+
+4. Data quality expectations
+4.1 Source extracts contain duplicate identifiers, missing values, invalid dates, inconsistent department names, and orphaned references.
+4.2 Original uploaded files must not be silently modified.
+4.3 Data quality issues must be reported for human review before any transformed load.
+
+5. Constraints and open questions
+5.1 The meaning of the column named "status" is not consistent across appointment and billing extracts.
+5.2 It is not confirmed whether doctor_name in appointments should be resolved to doctors.doctor_id.
+5.3 No clinical diagnosis, treatment, or decision-support capability is requested.
+5.4 This project is a data engineering modernization, not a certified clinical system.
+
+6. Requested deliverables
+- Normalized relational model
+- PostgreSQL schema with keys and constraints
+- Data quality report
+- Validation results
+- Human review of unresolved assumptions

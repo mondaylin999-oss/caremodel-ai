@@ -1,0 +1,51 @@
+CareBridge Medical Center — Sample Data Dictionary
+Synthetic demonstration data only. Not real patient records.
+
+patients.csv
+- patient_id: proposed patient identifier (not guaranteed unique in source extract)
+- patient_name: display name
+- date_of_birth: mixed date formats observed
+- phone_number: contact number
+- email: contact email
+- gender: recorded gender code
+- department_name: free-text department label, inconsistent casing
+
+doctors.csv
+- doctor_id: doctor identifier
+- doctor_name: clinician display name
+- specialty: clinical specialty label
+- department_name: department assignment as free text
+- email, phone_number: contact fields
+
+departments.csv
+- department_id: department identifier
+- department_name: canonical department name
+- location: building label
+- head_doctor_id: doctor identifier of department head
+
+appointments.csv
+- appointment_id: appointment identifier (duplicates present)
+- patient_id: patient identifier (orphans present)
+- doctor_name: clinician name; no doctor_id column is present
+- appointment_date: mixed date formats
+- appointment_time: local time
+- status: appointment workflow status; meaning is not formally defined
+- department: free-text department label
+
+billing.csv
+- invoice_id: invoice identifier (duplicates present)
+- patient_id: billed patient
+- appointment_id: related appointment
+- service_code: billed service
+- amount: invoice amount
+- payment_amount: amount received; invalid values present
+- payment_status: payment state
+- invoice_date: invoice date
+- status: invoice lifecycle status; distinct from appointment status
+
+services.csv
+- service_code: service identifier
+- service_name: service label
+- department_name: owning department
+- standard_fee: catalog price
+- duration_minutes: expected duration

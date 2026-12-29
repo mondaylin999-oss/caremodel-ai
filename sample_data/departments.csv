@@ -1,0 +1,6 @@
+department_id,department_name,location,head_doctor_id
+DEP01,Cardiology,Building A,D001
+DEP02,Neurology,Building A,D002
+DEP03,Orthopedics,Building B,D003
+DEP04,Pediatrics,Building B,D004
+DEP05,General Medicine,Building C,D005

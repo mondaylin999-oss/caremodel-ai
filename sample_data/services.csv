@@ -1,0 +1,8 @@
+service_code,service_name,department_name,standard_fee,duration_minutes
+SVC01,Electrocardiogram,Cardiology,150.00,30
+SVC02,EEG Screening,Neurology,200.00,45
+SVC03,Joint Assessment,Orthopedics,175.00,40
+SVC04,Well Child Visit,Pediatrics,90.00,25
+SVC05,General Consultation,General Medicine,120.00,20
+SVC06,Echocardiogram,cardiology,320.00,50
+SVC07,Physiotherapy Session,Orthopedics,80.00,45

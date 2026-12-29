@@ -1,0 +1,17 @@
+patient_id,patient_name,date_of_birth,phone_number,email,gender,department_name
+P001,Asha Verma,1988-04-12,555-0101,asha.verma@example.test,F,Cardiology
+P002,Rohan Mehta,12/03/1979,555-0102,rohan.mehta@example.test,M,cardiology
+P001,Asha Verma,1988-04-12,555-0101,asha.verma@example.test,F,Cardiology
+P003,,1991-07-22,,,F,CARDIOLOGY
+P004,Leela Shah,32/13/1990,555-0104,leela.shah@example.test,F,Neurology
+P005,Imran Qureshi,1975-11-02,555-0105,imran.q@example.test,M,Orthopedics
+P006,Meera Iyer,2001-09-18,555-0106,meera.iyer@example.test,F,Pediatrics
+P007,Daniel Okonkwo,1966-01-30,555-0107,daniel.okonkwo@example.test,M,General Medicine
+P008,Sofia Alvarez,1994-06-08,555-0108,sofia.alvarez@example.test,F,Cardiology
+P009,Kabir Nair,1982-12-01,555-0109,kabir.nair@example.test,M,neurology
+P010,Hannah Brooks,1970-03-15,,hannah.brooks@example.test,F,Orthopedics
+P011,Yusuf Rahman,1999-08-21,555-0111,yusuf.rahman@example.test,M,General Medicine
+P012,Priya Desai,1985-02-27,555-0112,priya.desai@example.test,F,Cardiology
+P013,Noah Bennett,2014-05-04,555-0113,noah.bennett@example.test,M,Pediatrics
+P014,Ananya Bose,1978-10-11,555-0114,ananya.bose@example.test,F,Neurology
+P015,Luis Romero,1990-07-07,555-0115,not-an-email,M,Orthopedics

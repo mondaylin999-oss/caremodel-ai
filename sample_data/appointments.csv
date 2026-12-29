@@ -1,0 +1,16 @@
+appointment_id,patient_id,doctor_name,appointment_date,appointment_time,status,department
+A001,P001,Dr. Kavita Rao,2025-01-10,09:00,completed,Cardiology
+A002,P002,Dr. Nikhil Sen,10/01/2025,10:30,Completed,neurology
+A003,P099,Dr. Unknown,2025-01-11,11:00,scheduled,Cardiology
+A001,P001,Dr. Kavita Rao,2025-01-10,09:00,completed,Cardiology
+A004,P005,Dr. Farah Khan,2025-01-12,14:00,scheduled,Orthopedics
+A005,P006,Dr. Owen Clarke,2025-13-02,09:30,cancelled,Pediatrics
+A006,P007,Dr. Sana Iqbal,2025-01-13,15:00,completed,General Medicine
+A007,P008,Dr. Vikram Patel,2025-01-14,08:45,no-show,Cardiology
+A008,P009,Dr. Elena Rossi,2025-01-14,11:15,scheduled,Neurology
+A009,P010,Dr. Marcus Hale,2025-01-15,16:00,completed,Orthopedics
+A010,P011,Dr. Sana Iqbal,2025-01-15,10:00,scheduled,General Medicine
+A011,P012,Dr. Kavita Rao,2025-01-16,09:15,completed,Cardiology
+A012,P004,Dr. Nikhil Sen,2025-01-16,13:00,scheduled,Neurology
+A013,P014,,2025-01-17,09:00,scheduled,Neurology
+A014,P015,Dr. Farah Khan,17-01-2025,10:45,completed,Orthopedics

@@ -1,0 +1,9 @@
+doctor_id,doctor_name,specialty,department_name,email,phone_number
+D001,Dr. Kavita Rao,Cardiology,Cardiology,kavita.rao@example.test,555-0201
+D002,Dr. Nikhil Sen,Neurology,neurology,nikhil.sen@example.test,555-0202
+D003,Dr. Farah Khan,Orthopedics,Orthopedics,farah.khan@example.test,555-0203
+D004,Dr. Owen Clarke,Pediatrics,Pediatrics,owen.clarke@example.test,555-0204
+D005,Dr. Sana Iqbal,Internal Medicine,General Medicine,sana.iqbal@example.test,555-0205
+D006,Dr. Vikram Patel,Cardiology,CARDIOLOGY,vikram.patel@example.test,555-0206
+D007,Dr. Elena Rossi,Neurology,Neurology,elena.rossi@example.test,555-0207
+D008,Dr. Marcus Hale,Orthopedics,orthopedics,marcus.hale@example.test,555-0208
