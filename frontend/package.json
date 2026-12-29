@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "GITHUB_PAGES=1 NEXT_PUBLIC_BASE_PATH=/caremodel-ai NEXT_PUBLIC_API_URL=http://localhost:8000 next build",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",

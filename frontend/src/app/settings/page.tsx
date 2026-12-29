@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 
 export default function SettingsPage() {
@@ -9,16 +10,30 @@ export default function SettingsPage() {
   useEffect(() => {
     api<Record<string, unknown>>("/api/settings").then(setSettings).catch(() => undefined);
   }, []);
+  const rows = [
+    ["LLM provider", String(settings?.llm_provider ?? "demo")],
+    ["Live LLM configured", String(settings?.live_llm_configured ?? false)],
+    ["Upload limit", `${String(settings?.max_upload_mb ?? 20)} MB`],
+    ["Retention", `${String(settings?.data_retention_days ?? 90)} days`],
+  ];
   return (
     <AppShell>
-      <h1 className="text-2xl font-semibold">Settings</h1>
-      <div className="card mt-5 space-y-3 p-5 text-sm">
-        <div>LLM provider: {String(settings?.llm_provider ?? "demo")}</div>
-        <div>Live LLM configured: {String(settings?.live_llm_configured ?? false)}</div>
-        <div>Upload limit: {String(settings?.max_upload_mb ?? 20)} MB</div>
-        <div>Retention: {String(settings?.data_retention_days ?? 90)} days</div>
-        <p className="text-slate-600">{String(settings?.disclaimer ?? "")}</p>
-        <p className="text-slate-600">{String(settings?.privacy_note ?? "")}</p>
+      <PageHeader
+        kicker="Workspace"
+        title="Settings"
+        description="Demo mode stays labeled when a live LLM is not configured."
+      />
+      <div className="card divide-y divide-[var(--line)] overflow-hidden">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-center justify-between gap-4 px-5 py-4 text-sm">
+            <span className="text-[var(--muted)]">{label}</span>
+            <span className="font-semibold">{value}</span>
+          </div>
+        ))}
+      </div>
+      <div className="card mt-4 space-y-3 p-5 text-sm leading-6 text-[var(--muted)]">
+        <p>{String(settings?.disclaimer ?? "")}</p>
+        <p>{String(settings?.privacy_note ?? "")}</p>
       </div>
     </AppShell>
   );

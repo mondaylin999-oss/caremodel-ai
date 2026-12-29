@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { api } from "@/lib/api";
 
@@ -40,40 +41,43 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <p className="mt-1 text-sm text-slate-500">Figures are loaded from stored project data.</p>
+      <PageHeader
+        kicker="Overview"
+        title="Dashboard"
+        description="Figures are loaded from stored project data."
+      />
       {error && <p className="mt-4 text-sm text-rose-700">{error}</p>}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map(([label, value]) => (
-          <div key={String(label)} className="card p-4">
-            <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
-            <div className="mt-2 text-2xl font-semibold">{value}</div>
+          <div key={String(label)} className="metric-card">
+            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">{label}</div>
+            <div className="display mt-3 text-3xl font-semibold">{value}</div>
           </div>
         ))}
       </div>
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <div className="card p-4">
-          <h2 className="font-medium">Recent projects</h2>
-          <div className="mt-3 space-y-2">
+        <div className="card p-5">
+          <h2 className="text-lg font-semibold">Recent projects</h2>
+          <div className="mt-4 space-y-2">
             {data?.recent_projects.map((project) => (
-              <Link key={project.id} href={`/projects/${project.id}`} className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2 hover:bg-slate-50">
-                <span>{project.name}{project.is_demo ? " · demo" : ""}</span>
+              <Link key={project.id} href={`/projects/${project.id}`} className="flex items-center justify-between rounded-2xl border border-[var(--line)] px-4 py-3 hover:bg-[#f7f1e6]">
+                <span className="font-medium">{project.name}{project.is_demo ? " · demo" : ""}</span>
                 <StatusBadge status={project.status} />
               </Link>
             ))}
           </div>
         </div>
-        <div className="card p-4">
-          <h2 className="font-medium">Recent agent activity</h2>
-          <div className="mt-3 space-y-2 text-sm">
+        <div className="card p-5">
+          <h2 className="text-lg font-semibold">Recent agent activity</h2>
+          <div className="mt-4 space-y-3 text-sm">
             {data?.recent_agent_activity.length ? data.recent_agent_activity.map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between">
-                <span>{item.agent_name}</span>
+              <div key={idx} className="flex items-center justify-between rounded-2xl bg-[#f7f1e6] px-4 py-3">
+                <span className="capitalize">{item.agent_name.replaceAll("_", " ")}</span>
                 <StatusBadge status={item.status} />
               </div>
-            )) : <p className="text-slate-500">No agent runs yet. Start a workflow from a project.</p>}
+            )) : <p className="text-[var(--muted)]">No agent runs yet. Start a workflow from a project.</p>}
           </div>
-          <div className="mt-4 text-sm text-slate-600">
+          <div className="mt-4 text-sm text-[var(--muted)]">
             Datasets profiled: {data?.data_quality_overview.dataset_count ?? 0}
             {data?.data_quality_overview.average_quality_score != null && (
               <> · Average quality score {data.data_quality_overview.average_quality_score}</>

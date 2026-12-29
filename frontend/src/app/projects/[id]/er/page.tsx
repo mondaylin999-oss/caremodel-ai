@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell, ProjectNav } from "@/components/AppShell";
 import { ERDiagram } from "@/components/ERDiagram";
+import { PageHeader } from "@/components/PageHeader";
 import { api } from "@/lib/api";
 
 export default function ERPage() {
@@ -17,11 +18,11 @@ export default function ERPage() {
   return (
     <AppShell>
       <ProjectNav projectId={id} />
-      <h1 className="mb-4 text-2xl font-semibold">ER diagram viewer</h1>
+      <PageHeader kicker="Diagram" title="ER diagram viewer" description="Inspect entities and relationships generated from the structured model." />
       {model ? (
         <ERDiagram entities={model.model_json?.entities || []} relationships={model.model_json?.relationships || []} />
       ) : (
-        <p className="text-sm text-slate-500">Generate a model by running the workflow.</p>
+        <p className="text-sm text-[var(--muted)]">Generate a model by running the workflow.</p>
       )}
     </AppShell>
   );
